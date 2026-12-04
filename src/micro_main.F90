@@ -22,7 +22,8 @@ module micro_main
        l_onlycollect, pswitch, aswitch, l_isub, l_pos1, l_pos2, l_pos3, l_pos4, l_no_pgacs_in_sumprocs, &
        l_pos5, l_pos6, i_hstart, l_tidy_negonly, l_separate_rain,  &
        iopt_act, iopt_shipway_act, l_prf_cfrac, l_kfsm, l_gamma_online, l_subseds_maxv, &
-       i_cfl, i_cfr, i_cfi, i_cfs, i_cfg, l_reisner_graupel_embryo
+       i_cfl, i_cfr, i_cfi, i_cfs, i_cfg, i_fsdl, i_fsdr,                      &
+       l_reisner_graupel_embryo, l_inhom_rain
 ! use mphys_switches, only: l_rain,
   use passive_fields, only: rexner, min_dz
   use mphys_constants, only: cp, Lv
@@ -64,6 +65,8 @@ module micro_main
 
   use casim_stph, only: l_rp2_casim, snow_a_x_rp, ice_a_x_rp
 
+  use mphys_die, only: throw_mphys_error, std_msg, incorrect_opt
+
 ! #if DEF_MODEL==MODEL_KiD
 !   ! Kid modules
 !   use diagnostics, only: save_dg, i_dgtime, n_sub, n_subsed
@@ -96,8 +99,9 @@ module micro_main
   real(wp), allocatable :: dqfields(:,:,:), qfields(:,:,:), tend(:,:,:)
   real(wp), allocatable :: daerofields(:,:,:), aerofields(:,:,:), aerosol_tend(:,:,:)
   real(wp), allocatable :: cffields(:,:,:) !cloudfraction fields
+  real(wp), allocatable :: fsdfields(:,:,:) ! Fractional standard deviations
 
-!$OMP THREADPRIVATE(precip, dqfields, qfields, cffields, tend,                   &
+!$OMP THREADPRIVATE(precip, dqfields, qfields, cffields, fsdfields, tend,      &
 !$OMP               daerofields, aerofields, aerosol_tend)
 
   type(process_rate), allocatable :: procs(:,:,:)
@@ -232,6 +236,12 @@ contains
     allocate(cffields(nz,5, nxy_inner)) !5 'cloud' fractions
     cffields=ZERO_REAL_WP
 
+    if ( l_inhom_rain ) then
+      allocate(fsdfields(nz,2,nxy_inner)) ! FSD for liquid-cloud and rain
+    else
+      allocate(fsdfields(1,2,nxy_inner))  ! Minimal allocation when not used
+    end if
+
     ! Allocate aerosol storage
     if (aerosol_option > 0) then
       naero=ntotala
@@ -364,6 +374,7 @@ contains
     deallocate(tend_temp)
     deallocate(precondition)
     deallocate(cffields)
+    deallocate(fsdfields)
 
     ! aerosol fields
     if (l_process) call deallocate_procs(nxy_inner, aerosol_procs)
@@ -411,11 +422,11 @@ contains
        theta, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13,       &
        a14, a15, a16, a17, a18, a19, a20,                                   &
        exner, pressure, rho, w, tke, dz,                                    &
-       cfliq, cfice, cfsnow, cfrain, cfgr,    &
+       cfliq, cfice, cfsnow, cfrain, cfgr,                                  &
        dqv, dq1, dq2, dq3, dq4, dq5, dq6, dq7, dq8, dq9, dq10, dq11, dq12,  &
        dq13, dth, da1, da2, da3, da4, da5, da6, da7, da8, da9, da10, da11,  &
        da12, da13, da14, da15, da16, da17,                                  &
-       is_in, ie_in, js_in, je_in)
+       is_in, ie_in, js_in, je_in, fsd_l, fsd_r)
 
     USE yomhook, ONLY: lhook, dr_hook
     USE parkind1, ONLY: jprb, jpim
@@ -442,7 +453,6 @@ contains
 
     real(wp) :: cfliq(kl:ku, il:iu, jl:ju ), cfrain(kl:ku, il:iu, jl:ju ), cfice(kl:ku, il:iu, jl:ju ), &
                 cfsnow(kl:ku, il:iu, jl:ju ), cfgr(kl:ku, il:iu, jl:ju )
-
 
 
     real(wp), intent(in) :: qv( kl:ku, il:iu, jl:ju )
@@ -486,6 +496,12 @@ contains
 
     integer, intent(in), optional :: is_in, ie_in ! upper and lower i levels which are to be used
     integer, intent(in), optional :: js_in, je_in ! upper and lower j levels
+
+    ! Fractional standard deviation of liquid-cloud and rain, used for
+    ! enhancement of autoconversion and accretion by sub-grid inhomogeneity.
+    ! Optional as not all host-models use this.
+    real(wp), optional, intent(in) :: fsd_l(kl:ku, il:iu, jl:ju),              &
+                                      fsd_r(kl:ku, il:iu, jl:ju)
 
     ! Local variables
 
@@ -547,6 +563,14 @@ contains
 !     ! endif
 ! #endif
 
+    ! Check required optional arguments are present
+    if ( l_inhom_rain .and.                                                    &
+         (.not. (present(fsd_l) .and. present(fsd_r))) ) then
+       write(std_msg, '(A)') 'l_inhom_rain is on but the required ' //         &
+                 'optional arguments fsd_l, fsd_r are not present.'
+       call throw_mphys_error( incorrect_opt, ModuleName//':'//RoutineName,    &
+                               std_msg )
+    end if
 
 
     nxy_all = (je_in-js_in+1)*(ie_in-is_in+1)
@@ -582,6 +606,11 @@ contains
           cffields(:,i_cfi,ixy_inner)=cfice(k_start:k_end,i,j)
           cffields(:,i_cfs,ixy_inner)=cfsnow(k_start:k_end,i,j)
           cffields(:,i_cfg,ixy_inner)=cfgr(k_start:k_end,i,j)
+          ! Set sub-grid fractional standard deviation fields
+          if ( l_inhom_rain ) then
+            fsdfields(:,i_fsdl,ixy_inner) = fsd_l(k_start:k_end,i,j)
+            fsdfields(:,i_fsdr,ixy_inner) = fsd_r(k_start:k_end,i,j)
+          end if
           ! Set the qfields
           qfields(:, i_qv, ixy_inner)=qv(k_start:k_end,i,j)
           qfields(:, i_th, ixy_inner)=theta(k_start:k_end,i,j)
@@ -675,7 +704,7 @@ contains
             dt, &
             !i , j,
             ! To be calculated so no need anymore
-            qfields, cffields, dqfields, tend, procs &
+            qfields, cffields, fsdfields, dqfields, tend, procs &
             !, precip(i,j)
             , precip &
             , precip_l, precip_r, precip_i, precip_s, precip_g       &
@@ -880,7 +909,7 @@ contains
        , ixy_outer, is_in, js_in, je_in &
        , dt &
        !ix, jy,
-       , qfields, cffields, dqfields, tend &
+       , qfields, cffields, fsdfields, dqfields, tend &
        , procs, precip, precip_l, precip_r, precip_i, precip_s, precip_g      &
        , precip_r1d, precip_s1d, precip_so1d, precip_g1d                      &
        , aerophys, aerochem, aeroact                                          &
@@ -906,6 +935,7 @@ contains
     real(wp), intent(in) :: rhcrit_1d(:)
     real(wp), intent(inout) :: qfields(:,:,:), dqfields(:,:,:), tend(:,:,:)
     real(wp), intent(in) :: cffields(:,:,:)
+    real(wp), intent(in) :: fsdfields(:,:,:)
 
     type(process_rate), intent(inout) :: procs(:,:,:)
     ! real(wp), intent(out) :: precip
@@ -1231,6 +1261,7 @@ contains
           if (pswitch%l_praut) then
              call raut(ixy_inner, step_length, qfields(:,:,ixy_inner),         &
                cffields(:,:,ixy_inner), aerofields(:,:,ixy_inner),             &
+               fsdfields(:,i_fsdl,ixy_inner),                                  &
                procs(:,:,ixy_inner), aerosol_procs(:,:,ixy_inner))
           end if
 
@@ -1240,6 +1271,7 @@ contains
           if (pswitch%l_pracw) then
              call racw(ixy_inner, step_length, qfields(:,:,ixy_inner),         &
                cffields(:,:,ixy_inner), aerofields(:,:,ixy_inner),             &
+               fsdfields(:,i_fsdl,ixy_inner), fsdfields(:,i_fsdr,ixy_inner),   &
                procs(:,:,ixy_inner), rain_params, aerosol_procs(:,:,ixy_inner))
           end if
 
