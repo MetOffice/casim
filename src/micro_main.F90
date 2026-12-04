@@ -424,6 +424,8 @@ contains
     USE yomhook, ONLY: lhook, dr_hook
     USE parkind1, ONLY: jprb, jpim
 
+    use timing_mod, only : start_timing, stop_timing, tik, LPROF
+
     implicit none
 
     character(len=*), parameter :: RoutineName='SHIPWAY_MICROPHYSICS'
@@ -520,10 +522,22 @@ contains
     INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
     REAL(KIND=jprb)               :: zhook_handle
 
+    integer(tik) :: tid_all_shipway
+    integer(tik) :: tid_zero_procs
+    integer(tik) :: tid_set_passive_fields
+    integer(tik) :: tid_microphysics_common
+    integer(tik) :: tid_tidy_qin
+    integer(tik) :: tid_casim_reflec
+    
+    
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
     IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+
+    if ( LPROF ) then
+      call start_timing( tid_all_shipway, RoutineName // 'all_shipway' )
+    end if
 
     if (casim_parent == parent_monc) casim_time = casim_time + dt
     ! (In the KiD model, casim_time is set to variable 'time')
@@ -571,11 +585,21 @@ contains
           precip_g1d(:, ixy_inner)  = 0.0
           precip_so1d(:, ixy_inner) = 0.0
           tend(:,:,ixy_inner)=ZERO_REAL_WP
+
+          if ( LPROF ) then
+            call start_timing( tid_zero_procs, RoutineName // 'zero_procs' )
+          end if
+          
           call zero_procs(procs(:,:,ixy_inner))
           aerosol_tend(:,:,ixy_inner)=ZERO_REAL_WP
           if (l_process) then
              call zero_procs(aerosol_procs(:,:,ixy_inner))
           end if
+
+          if ( LPROF ) then
+            call stop_timing( tid_zero_procs, RoutineName // 'zero_procs' )
+          end if
+          
           !set cloud fraction fields
           cffields(:,i_cfl,ixy_inner)=cfliq(k_start:k_end,i,j)
           cffields(:,i_cfr,ixy_inner)=cfrain(k_start:k_end,i,j)
@@ -661,15 +685,29 @@ contains
        !--------------------------------------------------
        ! set fields which will not be modified
        !--------------------------------------------------
+
+       if ( LPROF ) then
+         call start_timing( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
+       end if
+       
        call set_passive_fields(nxy_inner_loop, ixy_outer, is_in, js_in, je_in, &
             dt, rho,    &
             pressure, exner,    &
             dz,                            &
             w, tke, qfields)
 
+       if ( LPROF ) then
+         call stop_timing( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
+       end if
+       
        !--------------------------------------------------
        ! Do the business...
        !--------------------------------------------------
+
+       if ( LPROF ) then
+         call start_timing( tid_microphysics_common, RoutineName // 'microphysics_common' )
+       end if
+       
        call microphysics_common(&
             nxy_inner_loop, &
             ! Inner loop size
@@ -688,6 +726,11 @@ contains
             , aeroice, dustliq                                                    &
             , aerofields, daerofields, aerosol_tend, aerosol_procs                &
             , rhcrit_1d)
+
+       if ( LPROF ) then
+         call stop_timing( tid_microphysics_common, RoutineName // 'microphysics_common' )
+       end if
+      
 
        !end do ! ixy_inner
        !--------------------------------------------------
@@ -779,10 +822,29 @@ contains
 
            if ( casdiags % l_radar ) then
 
+
+              if ( LPROF ) then
+                call start_timing( tid_tidy_qin, RoutineName // 'tidy_qin' )
+              end if
+              
               call tidy_qin(ixy_inner, qfields(:,:,ixy_inner))  !check this is conserving. If i do this here do we need a tidy_ain?
+
+              if ( LPROF ) then
+                call stop_timing( tid_tidy_qin, RoutineName // 'tidy_qin' )
+              end if
+
+              if ( LPROF ) then
+                call start_timing( tid_casim_reflec, RoutineName // 'casim_reflec' )
+              end if
+              
               call casim_reflec(ixy_inner, nz, nq, rho(k_start:k_end,i,j), qfields(:,:,ixy_inner), cffields(:,:,ixy_inner),  &
                                dbz_tot_c, dbz_g_c, dbz_i_c,                      &
                                dbz_s_c,   dbz_l_c, dbz_r_c  )
+
+              if ( LPROF ) then
+                call stop_timing( tid_casim_reflec, RoutineName // 'casim_reflec' )
+              end if
+              
 
               casdiags % dbz_tot(i,j, k_start:k_end) = dbz_tot_c(:)
               casdiags % dbz_g(i,j,   k_start:k_end) = dbz_g_c(:)
@@ -857,6 +919,10 @@ contains
 !     call save_dg(sum(casdiags % SurfaceRainR(:, :))/nxny, 'precip', i_dgtime)
 !     call save_dg(sum(casdiags % SurfaceRainR(:, :))/nxny*3600.0, 'surface_precip_mmhr', i_dgtime)
 ! #endif
+
+    if ( LPROF ) then
+      call start_timing( tid_all_shipway, RoutineName // 'all_shipway' )
+    end if
 
     IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 
