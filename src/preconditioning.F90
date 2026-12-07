@@ -17,10 +17,8 @@ contains
 
   subroutine preconditioner(ixy_inner, qfields)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='PRECONDITIONER'
@@ -32,8 +30,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: k
     logical :: l_temp
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

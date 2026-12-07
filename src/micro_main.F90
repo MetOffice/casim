@@ -152,10 +152,8 @@ contains
   subroutine initialise_micromain(il, iu, jl, ju, kl, ku,                 &
        is_in, ie_in, js_in, je_in, ks_in, ke_in, l_tendency)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='INITIALISE_MICROMAIN'
@@ -183,8 +181,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     real(wp) :: beta_init
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -333,16 +330,13 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine finalise_micromain()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='FINALISE_MICROMAIN'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -415,10 +409,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
        da12, da13, da14, da15, da16, da17,                                  &
        is_in, ie_in, js_in, je_in)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-    
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     use hail_diagnostic_fast_mod, ONLY: diagnose_hail_fast
 
     implicit none
@@ -515,8 +507,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     INTEGER :: kc ! Casim Z-level
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -887,9 +878,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
        , rhcrit_1d)
 
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     use casim_parent_mod, only: casim_parent, parent_um
 
     implicit none
@@ -980,8 +970,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='MICROPHYSICS_COMMON'
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -2485,10 +2474,8 @@ INTEGER(KIND=vik) :: vnr_handle_4
 
   subroutine update_q(qfields_in, qfields, tend, l_aerosol, l_fixneg)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp), intent(in) :: qfields_in(:,:)
@@ -2501,8 +2488,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='UPDATE_Q'
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -2557,10 +2543,8 @@ INTEGER(KIND=vik) :: vnr_handle_5
     ! Gathers all process rate diagnostics if in use and outputs them to the
     ! CASIM generic diagnostic fields, ready for use in any model.
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Indices of this particular grid square
@@ -2571,8 +2555,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='GATHER_PROCESS_DIAGNOSTICS'
 
-INTEGER(KIND=vik) :: vnr_handle_6
-
+    integer(kind=vik) :: vnr_handle_6
     INTEGER :: kc ! Casim Z-level
     INTEGER :: k  ! Loop counter in z-direction
 

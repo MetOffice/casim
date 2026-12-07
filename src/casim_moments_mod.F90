@@ -29,10 +29,8 @@ USE, INTRINSIC :: ISO_C_BINDING, ONLY:                   &
 ! value across CASIM.
 
 ! Dr Hook modules
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1,         ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 USE vectlib_mod,      ONLY: powr_v, oneover_v, exp_v
 
 IMPLICIT NONE
@@ -177,8 +175,7 @@ REAL, PARAMETER :: smallnum = 2.2e-14
                         ! Small value used in if tests
 LOGICAL :: l_psd_global
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CASIM_MOMENTS'
 
 

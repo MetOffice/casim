@@ -28,10 +28,8 @@ contains
 
   subroutine revp(ixy_inner, dt, nz, qfields, cffields, aerophys, aerochem, aeroact, dustliq, procs, aerosol_procs, l_sigevap)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     USE mphys_switches,       ONLY: i_cfr
 
     implicit none
@@ -70,8 +68,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='REVP'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

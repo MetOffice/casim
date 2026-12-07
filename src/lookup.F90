@@ -30,10 +30,8 @@ contains
 
   function Gfunc(mu, p1, p2, p3)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GFUNC'
@@ -44,8 +42,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 !   real(wp) :: GfuncL
     real(wp) :: k1, k2, k3
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -68,10 +65,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   function Hfunc(m1,m2,m3, p1, p2, p3)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='HFUNC'
@@ -81,8 +76,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: Hfunc
     real(wp) :: k1, k2, k3
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -100,10 +94,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
 
   subroutine set_mu_lookup(p1, p2, p3, ind, val)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SET_MU_LOOKUP'
@@ -113,8 +105,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     integer :: i, lb, ub
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -134,10 +125,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
 
   subroutine get_slope_generic(params, n0, lam, mu, mass, num, m3)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_SLOPE_GENERIC'
@@ -150,8 +139,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     real(wp) :: m1, m2, p1, p2, p3
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -196,10 +184,8 @@ INTEGER(KIND=vik) :: vnr_handle_4
   subroutine get_slope_generic_kf(ixy_inner, k, params, n0, lam, mu, lams, mass, Tk, num, &
                                m3)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_SLOPE_GENERIC_KF'
@@ -219,8 +205,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     integer  :: points
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -319,10 +304,8 @@ INTEGER(KIND=vik) :: vnr_handle_5
 
   subroutine get_mu(m1, m2, m3, p1, p2, p3, mu, mu_g_o, mu_i_o)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_MU'
@@ -337,8 +320,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer  :: i
     real(wp) :: k1, k2, pos
 
-INTEGER(KIND=vik) :: vnr_handle_6
-
+    integer(kind=vik) :: vnr_handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -381,10 +363,8 @@ INTEGER(KIND=vik) :: vnr_handle_6
   ! 3M version
   subroutine get_lam_n0_3M(m1, m2, m3, params, mu, lam, n0)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_3M'
@@ -398,8 +378,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: p, m
     real(wp) :: l2
 
-INTEGER(KIND=vik) :: vnr_handle_7
-
+    integer(kind=vik) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -427,10 +406,8 @@ INTEGER(KIND=vik) :: vnr_handle_7
   ! 2M version
   subroutine get_lam_n0_2M(m1, m2, params, lam, n0, id)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_2M'
@@ -443,8 +420,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     real(wp) :: p, m
 
-INTEGER(KIND=vik) :: vnr_handle_8
-
+    integer(kind=vik) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -475,10 +451,8 @@ INTEGER(KIND=vik) :: vnr_handle_8
   ! 1M version
   subroutine get_lam_n0_1M(m1, params, lam, n0)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_1M'
@@ -487,8 +461,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp), intent(in) :: m1, n0 
     real(wp), intent(out) :: lam
 
-INTEGER(KIND=vik) :: vnr_handle_9
-
+    integer(kind=vik) :: vnr_handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -510,10 +483,8 @@ INTEGER(KIND=vik) :: vnr_handle_9
 
   subroutine get_lam_n0_1M_KF(m1, params, lam, n0, id)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_LAM_N0_1M_KF'
@@ -525,8 +496,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer, intent(in) :: id
     real(wp) :: na, nb
 
-INTEGER(KIND=vik) :: vnr_handle_10
-
+    integer(kind=vik) :: vnr_handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -564,10 +534,8 @@ INTEGER(KIND=vik) :: vnr_handle_10
   ! Get n0 given a moment and lamda and mu
   subroutine get_n0(m, p, mu, lam, n0)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GET_N0'
@@ -576,8 +544,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp), intent(in) :: p
     real(wp), intent(out) :: n0
 
-INTEGER(KIND=vik) :: vnr_handle_11
-
+    integer(kind=vik) :: vnr_handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -591,10 +558,8 @@ INTEGER(KIND=vik) :: vnr_handle_11
 
   function moment(n0,lam,mu,p)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='MOMENT'
@@ -602,8 +567,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp), intent(in) :: n0, lam, mu, p
     real(wp) :: moment
 
-INTEGER(KIND=vik) :: vnr_handle_12
-
+    integer(kind=vik) :: vnr_handle_12
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

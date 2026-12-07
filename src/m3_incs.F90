@@ -17,10 +17,8 @@ contains
   ! This assumes both categories are spherical.
   subroutine m3_inc_type4(dm3_y, c_x, c_y, p3, dm3_x)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='M3_INC_TYPE4'
@@ -30,8 +28,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp), intent(in) :: p3
     real(wp), intent(out) :: dm3_x
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -47,10 +44,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
   ! assuming initial value for mu
   subroutine m3_inc_type3(p1, p2, p3, dm1, dm2, dm3, mu)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='M3_INC_TYPE3'
@@ -62,8 +57,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     
     real(wp) :: k1, k2, k3
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -83,10 +77,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
   ! assuming shape parameter does not vary
   subroutine m3_inc_type2(m1, m2, m3, p1, p2, p3, dm1, dm2, dm3, mu_init)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='M3_INC_TYPE2'
@@ -99,8 +91,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: k1, k2, k3
     real(wp) :: fac
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -145,10 +136,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
   ! assuming shape parameter and slope do not vary
   subroutine m3_inc_type1(m1, m2, dm1, dm2)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='M3_INC_TYPE1'
@@ -156,8 +145,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp), intent(in) :: m1, m2, dm1
     real(wp), intent(out) :: dm2
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

@@ -40,10 +40,8 @@ contains
 
   subroutine calc_nccn(smax, nccn, nccni_dg)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp), intent(in) :: smax
@@ -56,8 +54,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='CALC_NCCN'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -81,10 +78,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine calc_LHS(w, T, pressure, alpha_c, entrain_fraction, LHSout)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp), intent(in) :: T ! Temperature (K)
@@ -107,8 +102,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='CALC_LHS'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -143,10 +137,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
 
   subroutine set_inputs(s,sp,sm,ds)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Routine to choose sm,s,sp and ensure they sit within (xminx, xmax)
@@ -159,8 +151,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='SET_INPUTS'
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -217,10 +208,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
 
   subroutine set_inputs_safe(sp,sm)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Routine to choose sm,sp and ensure they sit within (xminx, xmax)
@@ -231,8 +220,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='SET_INPUTS_SAFE'
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -255,10 +243,8 @@ INTEGER(KIND=vik) :: vnr_handle_4
 
   subroutine get_extent(s, sp, sm)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Routine to choose sm,sp and ensure they sit within (xminx, xmax)
@@ -271,8 +257,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='GET_EXTENT'
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -293,10 +278,8 @@ INTEGER(KIND=vik) :: vnr_handle_5
 
   subroutine calc_RHS(s,RHS)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp), intent(inout) :: s
@@ -311,8 +294,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='CALC_RHS'
 
-INTEGER(KIND=vik) :: vnr_handle_6
-
+    integer(kind=vik) :: vnr_handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -343,10 +325,8 @@ INTEGER(KIND=vik) :: vnr_handle_6
 
   subroutine calc_KC(T)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp), intent(in) :: T ! Temperature(K)
@@ -355,8 +335,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='CALC_KC'
 
-INTEGER(KIND=vik) :: vnr_handle_7
-
+    integer(kind=vik) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -383,10 +362,8 @@ INTEGER(KIND=vik) :: vnr_handle_7
      w,T,pressure,alpha_c,ent_fraction,               &
      smax,nccn,nccni)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
     ! Use householders methods (e.g. Newton, Halley) to find roots.
 
@@ -407,8 +384,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: tolx=1e-6, toly ! This tolerence only necessary for very high numbers
     character(len=*), parameter :: RoutineName='SOLVE_NCCN_HOUSEHOLD'
 
-INTEGER(KIND=vik) :: vnr_handle_8
-
+    integer(kind=vik) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -474,10 +450,8 @@ INTEGER(KIND=vik) :: vnr_handle_8
      w,T,pressure,alpha_c,ent_fraction,               &
      smax,nccn,nccni)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp), intent(in)    :: w,T,pressure, alpha_c, ent_fraction
@@ -500,8 +474,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='SOLVE_NCCN_BRENT'
 
-INTEGER(KIND=vik) :: vnr_handle_9
-
+    integer(kind=vik) :: vnr_handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -594,10 +567,8 @@ INTEGER(KIND=vik) :: vnr_handle_9
 
   function smax_eq(sa)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp), intent(inout) :: sa
@@ -607,8 +578,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='SMAX_EQ'
 
-INTEGER(KIND=vik) :: vnr_handle_10
-
+    integer(kind=vik) :: vnr_handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -626,10 +596,8 @@ INTEGER(KIND=vik) :: vnr_handle_10
   subroutine brent(f, a, b, x, iflag, ibrent, tolx, tolf, verbose, &
      iquad, isecant, imidpoint)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     real(wp) :: f
@@ -654,8 +622,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='BRENT'
 
-INTEGER(KIND=vik) :: vnr_handle_11
-
+    integer(kind=vik) :: vnr_handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

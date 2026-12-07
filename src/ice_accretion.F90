@@ -33,10 +33,8 @@ subroutine iacc(ixy_inner, dt, nz, l_Tcold, params_X, params_Y, params_Z, qfield
     !
     !< CODE TIDYING: Move efficiencies into parameters
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 implicit none
 
 ! Subroutine arguments
@@ -99,8 +97,7 @@ integer :: Zi_2m ! index for number of hydrometeor
 
 character(len=*), parameter :: RoutineName='IACC'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------

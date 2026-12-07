@@ -29,10 +29,8 @@ contains
 
   subroutine saut(ixy_inner, dt, nz, l_Tcold, qfields, procs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SAUT'
@@ -56,8 +54,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     logical :: l_condition ! logical condition to switch on process
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

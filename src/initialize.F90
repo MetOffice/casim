@@ -25,10 +25,8 @@ contains
        is_in, ie_in, js_in, je_in, ks_in, ke_in, l_tendency)
 
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -55,8 +53,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='MPHYS_INIT'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -113,17 +110,14 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine mphys_finalise()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='MPHYS_FINALISE'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -138,17 +132,14 @@ INTEGER(KIND=vik) :: vnr_handle_2
 
   subroutine initialise_lookup_tables()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='INITIALISE_LOOKUP_TABLES'
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -173,17 +164,14 @@ INTEGER(KIND=vik) :: vnr_handle_3
   ! Check that the options that have been selected are consitent
   subroutine check_options()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Local variables
     character(len=*), parameter :: RoutineName='CHECK_OPTIONS'
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -292,16 +280,13 @@ INTEGER(KIND=vik) :: vnr_handle_4
     !     graupel_params
     use special, only: Gammafunc
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GAMMA_INITIALIZE'
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

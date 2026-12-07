@@ -32,10 +32,8 @@ contains
   !
   subroutine allocate_aerosol(aerophys, aerochem, nmodes, initphys, initchem)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -51,8 +49,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: k
     character(len=*), parameter :: RoutineName='ALLOCATE_AEROSOL'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -96,10 +93,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
   !
   subroutine deallocate_aerosol(aerophys, aerochem)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
 
@@ -113,8 +108,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: k
     character(len=*), parameter :: RoutineName='DEALLOCATE_AEROSOL'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -162,10 +156,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
   subroutine examine_aerosol(aerofields, qfields, aerophys, aerochem, aeroact, &
        dustphys, dustchem, dustact, aeroice, dustliq, icall)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -215,8 +207,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     ! during hydrometeor sedimentation. Limiting the maximum mean mass stops these edge
     ! effects dominating the aerosol and eventually hydrometeor fields.
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -677,10 +668,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
   ! for a single mode so far...
   subroutine AbdulRazzakGhan2000(w, p, T, phys, chem, nccn, Smax, active_phys, nccn_active, l_useactive )
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -709,8 +698,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='ABDULRAZZAKGHAN2000'
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -812,10 +800,8 @@ INTEGER(KIND=vik) :: vnr_handle_4
   subroutine AbdulRazzakGhan2000_dust(w, p, T, phys, chem, nccn, Smax, active_phys, nccn_active, &
       nccn_dactive, dphys, dchem, active_dphys, dnccn, l_useactive )
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ABDULRAZZAKGHAN2000_DUST'
@@ -847,8 +833,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     REAL(wp), INTENT(OUT) :: dnccn(:) ! number of activated aerosol
     REAL(wp) :: s_cr_active_d
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     IF (lprof_casim) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
 
     l_useactive=.false.
@@ -1006,10 +991,8 @@ INTEGER(KIND=vik) :: vnr_handle_5
   !
   function moment_logn(N, rm, sigma, p)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -1022,8 +1005,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: moment_logn
     character(len=*), parameter :: RoutineName='MOMENT_LOGN'
 
-INTEGER(KIND=vik) :: vnr_handle_6
-    !--------------------------------------------------------------------------
+    integer(kind=vik) :: vnr_handle_6    !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
     IF (lprof_casim) CALL vernier_start(vnr_handle_6, ModuleName//':'//RoutineName)
@@ -1051,10 +1033,8 @@ INTEGER(KIND=vik) :: vnr_handle_6
   !
   function upperpartial_moment_logn(N, rm, sigma, p, rcrit)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -1067,8 +1047,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     ! Local variables
 
     character(len=*), parameter :: RoutineName='UPPERPARTIAL_MOMENT_LOGN'
-INTEGER(KIND=vik) :: vnr_handle_7
-
+    integer(kind=vik) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1104,10 +1083,8 @@ INTEGER(KIND=vik) :: vnr_handle_7
   !
   function invert_partial_moment(m, mup, p, rm, sigma)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -1119,8 +1096,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     ! Local variables
     character(len=*), parameter :: RoutineName='INVERT_PARTIAL_MOMENT'
 
-INTEGER(KIND=vik) :: vnr_handle_8
-
+    integer(kind=vik) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1152,10 +1128,8 @@ INTEGER(KIND=vik) :: vnr_handle_8
   ! This uses an approximation for erfc(log(x)) to achieve this
   function invert_partial_moment_approx(mup, p, rm, sigma)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -1169,8 +1143,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='INVERT_PARTIAL_MOMENT_APPROX'
 
-INTEGER(KIND=vik) :: vnr_handle_9
-
+    integer(kind=vik) :: vnr_handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1213,10 +1186,8 @@ INTEGER(KIND=vik) :: vnr_handle_9
   ! This uses an approximation 26.2.23 from A&S
   function invert_partial_moment_betterapprox(mup, p, N, rm, sigma)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
 
@@ -1231,8 +1202,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     character(len=*), parameter :: &
     RoutineName='INVERT_PARTIAL_MOMENT_BETTERAPPROX'
 
-INTEGER(KIND=vik) :: vnr_handle_10
-
+    integer(kind=vik) :: vnr_handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1259,10 +1229,8 @@ INTEGER(KIND=vik) :: vnr_handle_10
   ! This uses an approximation 26.2.23 from A&S
   function normal_quantile(p)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -1275,8 +1243,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     character(len=*), parameter :: RoutineName='NORMAL_QUANTILE'
 
 
-INTEGER(KIND=vik) :: vnr_handle_11
-
+    integer(kind=vik) :: vnr_handle_11
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

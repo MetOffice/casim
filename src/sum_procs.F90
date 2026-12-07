@@ -27,10 +27,8 @@ contains
 
   subroutine sum_aprocs(dst, nz, procs, tend, iprocs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SUM_APROCS'
@@ -46,8 +44,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: k, iq, iproc, i
     integer :: nproc
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -82,10 +79,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine sum_procs(ixy_inner, dst, nz, procs, tend, iprocs, l_thermalexchange, i_thirdmoment, qfields, l_passive )
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SUM_PROCS'
@@ -112,8 +107,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     logical :: do_update ! update the tendency
 !   integer :: third_type
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

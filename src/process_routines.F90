@@ -87,10 +87,8 @@ contains
   ! Allocate space to store the microphysical process rates
   subroutine allocate_procs(nxy_inner, procs, nz, nprocs, ntotalq)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCATE_PROCS'
@@ -103,8 +101,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     integer :: iproc, iq, ixy
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -130,10 +127,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine zero_procs(procs, iprocs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ZERO_PROCS'
@@ -144,8 +139,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: iproc, nproc, iq, i
     integer :: lb1, lb2, ub1, ub2
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -178,10 +172,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
 
   subroutine deallocate_procs(nxy_inner, procs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='DEALLOCATE_PROCS'
@@ -191,8 +183,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     integer :: iproc, iq, ixy
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

@@ -20,10 +20,8 @@ contains
 
   subroutine ventilation_3M(ixy_inner, k, V, n0, lam, mu, params)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='VENTILATION_3M'
@@ -38,8 +36,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: Sc ! Schmidt number
     real(wp) :: a_x, b_x, f_x
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -70,10 +67,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine ventilation_1M_2M(ixy_inner, k, V, n0, lam, mu, params)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='VENTILATION_1M_2M'
@@ -88,8 +83,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: Sc ! Schmidt number
     real(wp) :: a_x, b_x, f_x
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

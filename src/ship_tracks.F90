@@ -38,9 +38,8 @@ SUBROUTINE include_ship_source(i_start, i_end, j_start, j_end, k_start, k_end, t
                                true_latitude, true_longitude,    &
                                dAccumSolMass, dAccumSolNumber )
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1,         ONLY: jprb, jpim
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 USE mphys_constants,  ONLY: pi
 
 IMPLICIT NONE
@@ -63,8 +62,7 @@ REAL, INTENT(INOUT) :: dAccumSolNumber(k_start:k_end, i_start:i_end, j_start:j_e
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='INCLUDE_SHIP_SOURCE'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
 
 REAL :: dttime, rspeed, theta, true_lat, true_lon
 

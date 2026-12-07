@@ -43,17 +43,14 @@ contains
 
   subroutine initialise_sedr()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='INITIALISE_SEDR'
 
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -67,16 +64,13 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine finalise_sedr()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='FINALISE_SEDR'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -91,10 +85,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
   subroutine sedr(ixy_inner, qfields, aeroact, dustact,   &
        params, procs, aerosol_procs, precip1d, l_doaerosol)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SEDR'
@@ -134,8 +126,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     logical :: l_da_local  ! local tranfer of l_doaerosol
     ! If this is used, you can't trust the results.
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -533,9 +524,8 @@ subroutine sedr_1M_2M(ixy_inner, step_length, qfields, aeroact, dustact,   &
 !!! the third prognostic moment is switched off. 
 
 ! UM dummy routines
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1, ONLY: jprb, jpim
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 USE um_types, ONLY: real_lsprec
 
 use casim_parent_mod, only: casim_parent, parent_um
@@ -593,8 +583,7 @@ logical :: l_da_local  ! local tranfer of l_doaerosol
 logical :: l_sedim_generic
 ! If this is used, you can't trust the results.
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------

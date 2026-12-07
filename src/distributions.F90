@@ -34,10 +34,8 @@ contains
 
   subroutine initialise_distributions(nz, nspecies)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -46,8 +44,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     ! Local variables
     character(len=*), parameter :: RoutineName='INITIALISE_DISTRIBUTIONS'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -65,10 +62,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
   ! rather than just these parameters.  Currently this is not done.
   subroutine query_distributions(ixy_inner, params, qfields, cffields)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-    
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -92,8 +87,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='QUERY_DISTRIBUTIONS'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

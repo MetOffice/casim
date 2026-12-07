@@ -533,10 +533,8 @@ contains
 
   subroutine set_mphys_switches(in_option, in_aerosol_option)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     use casim_parent_mod, only: casim_parent, parent_um
 
     implicit none
@@ -549,8 +547,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     logical :: l_on
     real :: k1,k2,k3
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1044,10 +1041,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
   ! Allocate an index to a q variable
   subroutine allocq(i, iq, names, p_name)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCQ'
@@ -1057,8 +1052,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     character(10), intent(inout) :: names(:)
     character(*), intent(in) :: p_name
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1074,10 +1068,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
 
   subroutine allocp(proc, iproc, idgproc, p_name, l_onoff)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCP'
@@ -1087,8 +1079,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     character(*), intent(in) :: p_name
     logical, optional, intent(in) :: l_onoff
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1115,10 +1106,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
   ! or a ccn.
   subroutine alloca(i, iq, names, p_name, aero_index, i_ccn, i_in)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ALLOCA'
@@ -1133,8 +1122,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     integer :: is_ccn, is_in, nin, nccn
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1183,16 +1171,13 @@ INTEGER(KIND=vik) :: vnr_handle_4
   ! Transfer namelist logicals to derived type for ease of use later
   subroutine derive_logicals()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='DERIVE_LOGICALS'
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

@@ -15,10 +15,8 @@ contains
   ! and fallspeed parameters
   function sweepout(n0, lam, mu, params, rho, mass_weight)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SWEEPOUT'
@@ -36,8 +34,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: arg3 !< argument for gamma function
     real(wp) :: coef !< coefficient = c_x if mass-weighting
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -65,10 +62,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
   ! and fallspeed parameters
   function sweepout_1M2M(n0, lam, params, rho, mass_weight)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SWEEPOUT_1M2M'
@@ -86,8 +81,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: arg3 !< argument for gamma function
     real(wp) :: coef !< coefficient = c_x if mass-weighting
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -119,10 +113,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
   function binary_collection(n0_Xin, lam_X, mu_X, n0_Yin, lam_Y, mu_Y,   &
        params_X, params_Y, rho, mass_weight)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='BINARY_COLLECTION'
@@ -160,8 +152,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: V_Y  !< mass-weighted fall velocity for Y
     real(wp) :: delV !< bulk fall-speed differential
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -217,10 +208,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
   function binary_collection_1M2M(n0_Xin, lam_X, n0_Yin, lam_Y,   &
        params_X, params_Y, rho, mass_weight)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='BINARY_COLLECTION_1M2M'
@@ -259,8 +248,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: V_Y  !< mass-weighted fall velocity for Y
     real(wp) :: delV !< bulk fall-speed differential
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

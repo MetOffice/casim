@@ -34,10 +34,8 @@ contains
   ! to provide appropriate accuracy for any values required.
   subroutine set_gammalookup(xmin, xmax, dx)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SET_GAMMALOOKUP'
@@ -51,8 +49,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: nargs
     integer :: i
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -79,10 +76,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   function gammalookup(x)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GAMMALOOKUP'
@@ -93,8 +88,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: xmin=1e-12, xmax=100.0, dx=.0001
     integer :: i_minus
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -117,10 +111,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
   !================!
   function gammafunc1(x)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='GAMMAFUNC1'
@@ -130,8 +122,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     real(wp) :: f,g,z
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -161,10 +152,8 @@ INTEGER(KIND=vik) :: vnr_handle_3
 
   function erfg(x,c)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ERFG'
@@ -175,8 +164,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: erfg, f, z
     integer :: j, cc
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -216,10 +204,8 @@ INTEGER(KIND=vik) :: vnr_handle_4
 
   function casim_erfc(x)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='CASIM_ERFC'
@@ -228,8 +214,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer, parameter :: c=1
     real(wp) :: casim_erfc
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -246,10 +231,8 @@ INTEGER(KIND=vik) :: vnr_handle_5
   ! This needs more work to get good accuracy
   function erfinv1(x)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ERFINV1'
@@ -257,8 +240,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp), intent(in) :: x
     real(wp) :: erfinv1
 
-INTEGER(KIND=vik) :: vnr_handle_6
-
+    integer(kind=vik) :: vnr_handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -277,10 +259,8 @@ INTEGER(KIND=vik) :: vnr_handle_6
   ! Alternative version solves equation
   function erfinv2(x)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ERFINV2'
@@ -290,8 +270,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     real(wp) :: work, work_old, diff, erfx, erfx_old
 
-INTEGER(KIND=vik) :: vnr_handle_7
-
+    integer(kind=vik) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -319,10 +298,8 @@ INTEGER(KIND=vik) :: vnr_handle_7
   ! Alternative version solves equation
   function erfinv3(x, tol)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ERFINV3'
@@ -333,8 +310,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     real(wp) :: work, diff, erfx, derfx, tolval
 
-INTEGER(KIND=vik) :: vnr_handle_8
-
+    integer(kind=vik) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

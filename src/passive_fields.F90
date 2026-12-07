@@ -37,18 +37,15 @@ contains
 
   subroutine initialise_passive_fields(kl_arg, ku_arg)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='INITIALISE_PASSIVE_FIELDS'
 
     integer, intent(in) :: kl_arg, ku_arg
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -80,10 +77,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
                                 dt_in, rho_in, p_in, exner_in,   &
                                 dz_in, w_in, tke_in, qfields)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='SET_PASSIVE_FIELDS'
@@ -99,8 +94,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp), intent(in), target :: qfields(:,:,:)
     integer :: k, ixy_inner, ixy, jy, ix
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

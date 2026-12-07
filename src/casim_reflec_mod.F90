@@ -55,17 +55,14 @@ SUBROUTINE setup_reflec_constants()
 USE mphys_parameters, ONLY: cloud_params, rain_params, graupel_params
 
 ! Dr Hook Modules
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1,         ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 IMPLICIT NONE
 
 REAL(wp), PARAMETER :: s_ice_density = 900.0 ! [kg m-3]
 
 ! Declarations for Dr Hook:
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SETUP_REFLEC_CONSTANTS'
 
 IF (lprof_casim) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
@@ -106,10 +103,8 @@ USE distributions,        ONLY: query_distributions, dist_lambda, dist_mu, dist_
 
 
 ! Dr Hook Modules
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1,             ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 IMPLICIT NONE
 
 !------------------------------------------------------------------------------
@@ -160,8 +155,7 @@ REAL(wp) :: ze_tot(points) ! Total linear reflectivity [mm6 m-3]
 REAL(wp) :: arg3, arg2     ! arguments for gamma-function
 
 ! Declarations for Dr Hook:
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CASIM_REFLEC'
 
 !==============================================================================

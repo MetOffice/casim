@@ -45,10 +45,8 @@ contains
   !> OPTIMISATION POSSIBILITIES:
   subroutine hallet_mossop(ixy_inner, dt, nz, cffields, procs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -71,8 +69,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='HALLET_MOSSOP'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -181,10 +178,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
 !--------------------------------------------------------------------------------
   subroutine droplet_shattering(ixy_inner, dt, nz, cffields, qfields, procs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-   USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
    implicit none
 
    ! Subroutine arguments
@@ -208,8 +203,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
    character(len=*), parameter :: RoutineName='DROPLET_SHATTERING'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
    !--------------------------------------------------------------------------
    ! End of header, no more declarations beyond here
    !--------------------------------------------------------------------------
@@ -293,10 +287,8 @@ INTEGER(KIND=vik) :: vnr_handle_2
 
  subroutine ice_collision(ixy_inner, dt, nz, cffields, procs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     ! Subroutine arguments
@@ -318,8 +310,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='ICE_COLLISION'
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

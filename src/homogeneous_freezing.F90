@@ -25,10 +25,8 @@ contains
   subroutine ihom_rain(ixy_inner, dt, nz, l_Tcold, qfields, l_sigevap, aeroact, dustliq,  &
                       procs, aerosol_procs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     integer, intent(in) :: ixy_inner
@@ -62,8 +60,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     character(len=*), parameter :: RoutineName='IHOM_RAIN'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -180,10 +177,8 @@ INTEGER(KIND=vik) :: vnr_handle_1
   !> See Wisener 1972
   subroutine ihom_droplets(ixy_inner, dt, nz, l_Tcold, qfields, aeroact, dustliq, procs, aerosol_procs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     integer, intent(in) :: ixy_inner
@@ -218,8 +213,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     character(len=*), parameter :: RoutineName='IHOM_DROPLETS'
 
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

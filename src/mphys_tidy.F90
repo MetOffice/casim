@@ -43,16 +43,13 @@ contains
 
   subroutine initialise_mphystidy()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='INITIALISE_MPHYSTIDY'
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -75,18 +72,15 @@ INTEGER(KIND=vik) :: vnr_handle_1
 
   subroutine recompute_qin_constants(l_negonly)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='RECOMPUTE_QIN_CONSTANTS'
 
     logical, intent(in) :: l_negonly
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -103,18 +97,15 @@ INTEGER(KIND=vik) :: vnr_handle_2
 
   subroutine recompute_constants(l_negonly)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='RECOMPUTE_CONSTANTS'
 
     logical, intent(in) :: l_negonly
 
-INTEGER(KIND=vik) :: vnr_handle_3
-
+    integer(kind=vik) :: vnr_handle_3
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -132,16 +123,13 @@ INTEGER(KIND=vik) :: vnr_handle_3
 
   subroutine finalise_mphystidy()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='FINALISE_MPHYSTIDY'
 
-INTEGER(KIND=vik) :: vnr_handle_4
-
+    integer(kind=vik) :: vnr_handle_4
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -159,10 +147,8 @@ INTEGER(KIND=vik) :: vnr_handle_4
   subroutine qtidy(ixy_inner, dt, nz, qfields, procs, aerofields, aeroact, dustact, aeroice, dustliq, &
        aeroprocs, i_proc, i_aproc, l_negonly)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='QTIDY'
@@ -196,8 +182,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     integer :: iq, k
 
-INTEGER(KIND=vik) :: vnr_handle_5
-
+    integer(kind=vik) :: vnr_handle_5
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -633,10 +618,8 @@ INTEGER(KIND=vik) :: vnr_handle_5
 
   subroutine tidy_qin(ixy_inner, qfields, l_negonly)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='TIDY_QIN'
@@ -650,8 +633,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     logical :: qg_reset, ng_reset, m3g_reset
     integer :: k
 
-INTEGER(KIND=vik) :: vnr_handle_6
-
+    integer(kind=vik) :: vnr_handle_6
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -801,10 +783,8 @@ INTEGER(KIND=vik) :: vnr_handle_6
 
   subroutine tidy_ain(qfields, aerofields)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='TIDY_AIN'
@@ -814,8 +794,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
 
     integer :: k
 
-INTEGER(KIND=vik) :: vnr_handle_7
-
+    integer(kind=vik) :: vnr_handle_7
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -877,10 +856,8 @@ INTEGER(KIND=vik) :: vnr_handle_7
                              iprocs_nonscalable, aeroprocs, iprocs_dependent, &
                              iprocs_dependent_ns)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ENSURE_POSITIVE'
@@ -911,8 +888,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: i_1m, i_2m, i_3m
     logical :: l_rescaled
 
-INTEGER(KIND=vik) :: vnr_handle_8
-
+    integer(kind=vik) :: vnr_handle_8
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1178,10 +1154,8 @@ INTEGER(KIND=vik) :: vnr_handle_8
   ! we might lose consistency between number and mass here)
   subroutine ensure_positive_aerosol(nz, dt, aerofields, aerosol_procs, iprocs)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ENSURE_POSITIVE_AEROSOL'
@@ -1195,8 +1169,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     integer :: iq, iproc, id, k
     real(wp) :: ratio, delta_scalable
 
-INTEGER(KIND=vik) :: vnr_handle_9
-
+    integer(kind=vik) :: vnr_handle_9
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------
@@ -1237,10 +1210,8 @@ INTEGER(KIND=vik) :: vnr_handle_9
     ! back too much vapour and so become supersaturated
   subroutine ensure_saturated(ixy_inner, nz, l_Tcold, dt, qfields, procs, iprocs_scalable)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-    USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
     implicit none
 
     character(len=*), parameter :: RoutineName='ENSURE_SATURATED'
@@ -1257,8 +1228,7 @@ USE vernier_timing_mod, ONLY: lprof_casim
     real(wp) :: delta_scalable, ratio, delta_sat
     real(wp) :: th, qis
 
-INTEGER(KIND=vik) :: vnr_handle_10
-
+    integer(kind=vik) :: vnr_handle_10
     !--------------------------------------------------------------------------
     ! End of header, no more declarations beyond here
     !--------------------------------------------------------------------------

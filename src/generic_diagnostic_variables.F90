@@ -555,9 +555,8 @@ CONTAINS
 
 SUBROUTINE allocate_diagnostic_space(i_start, i_end, j_start, j_end, k_start, k_end)
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1,         ONLY: jprb, jpim
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 USE mphys_parameters, ONLY: zero_real_wp
 
 IMPLICIT NONE
@@ -574,8 +573,7 @@ INTEGER, INTENT(IN) :: k_end ! End of k array
 CHARACTER(LEN=*), PARAMETER :: RoutineName='ALLOCATE_DIAGNOSTIC_SPACE'
 INTEGER :: k
 
-INTEGER(KIND=vik) :: vnr_handle_1
-
+    integer(kind=vik) :: vnr_handle_1
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
@@ -1928,17 +1926,14 @@ END SUBROUTINE allocate_diagnostic_space
 
 SUBROUTINE deallocate_diagnostic_space()
 
-USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
-USE vernier_timing_mod, ONLY: lprof_casim
-USE parkind1, ONLY: jprb, jpim
-
+    use vernier_mod, only: vernier_start, vernier_stop, vik
+    use vernier_timing_mod, only: lprof_casim
 IMPLICIT NONE
 
 ! Local variables
 CHARACTER(LEN=*), PARAMETER :: RoutineName='DEALLOCATE_DIAGNOSTIC_SPACE'
 
-INTEGER(KIND=vik) :: vnr_handle_2
-
+    integer(kind=vik) :: vnr_handle_2
 !--------------------------------------------------------------------------
 ! End of header, no more declarations beyond here
 !--------------------------------------------------------------------------
