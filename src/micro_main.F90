@@ -611,7 +611,7 @@ contains
           !  call stop_timing( tid_zero_procs, RoutineName // 'zero_procs' )
           !end if
 
-          call vernier_stop( tid_all_shipway )
+          call vernier_stop( tid_zero_procs )
           
           !set cloud fraction fields
           cffields(:,i_cfl,ixy_inner)=cfliq(k_start:k_end,i,j)
