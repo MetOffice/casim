@@ -527,14 +527,13 @@ contains
     REAL(KIND=jprb)               :: zhook_handle
 
     ! Vernier stuff
-    integer, parameter :: tik = vik
 
-    integer(tik), private :: tid_all_shipway
-    integer(tik), private :: tid_zero_procs
-    integer(tik), private :: tid_set_passive_fields
-    integer(tik), private :: tid_microphysics_common
-    integer(tik), private :: tid_tidy_qin
-    integer(tik), private :: tid_casim_reflec
+    integer(tik) :: tid_all_shipway
+    integer(tik) :: tid_zero_procs
+    integer(tik) :: tid_set_passive_fields
+    integer(tik) :: tid_microphysics_common
+    integer(tik) :: tid_tidy_qin
+    integer(tik) :: tid_casim_reflec
     
     
     !--------------------------------------------------------------------------
