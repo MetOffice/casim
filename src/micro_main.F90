@@ -424,11 +424,11 @@ contains
     USE yomhook, ONLY: lhook, dr_hook
     USE parkind1, ONLY: jprb, jpim
 
-    ! use timing_mod, only : start_timing, stop_timing, tik, LPROF
+    use timing_mod, only : start_timing, stop_timing, tik, LPROF
 
-    use vernier_mod, only: vernier_init, vernier_start, &
-         vernier_stop, vernier_write, &
-         vernier_finalize, vik
+    !use vernier_mod, only: vernier_init, vernier_start, &
+    !     vernier_stop, vernier_write, &
+    !     vernier_finalize, vik
 
     implicit none
 
@@ -542,11 +542,11 @@ contains
     !--------------------------------------------------------------------------
     IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
 
-    call vernier_start( tid_all_shipway, RoutineName // 'all_shipway' )
+    !call vernier_start( tid_all_shipway, RoutineName // 'all_shipway' )
 
-    !if ( LPROF ) then
-    !  call start_timing( tid_all_shipway, RoutineName // 'all_shipway' )
-    !end if
+    if ( LPROF ) then
+      call start_timing( tid_all_shipway, RoutineName // 'all_shipway' )
+    end if
 
     if (casim_parent == parent_monc) casim_time = casim_time + dt
     ! (In the KiD model, casim_time is set to variable 'time')
@@ -595,11 +595,11 @@ contains
           precip_so1d(:, ixy_inner) = 0.0
           tend(:,:,ixy_inner)=ZERO_REAL_WP
 
-          call vernier_start( tid_zero_procs, RoutineName // 'zero_procs' )
+          !call vernier_start( tid_zero_procs, RoutineName // 'zero_procs' )
 
-          !if ( LPROF ) then
-          !  call start_timing( tid_zero_procs, RoutineName // 'zero_procs' )
-          !end if
+          if ( LPROF ) then
+            call start_timing( tid_zero_procs, RoutineName // 'zero_procs' )
+          end if
           
           call zero_procs(procs(:,:,ixy_inner))
           aerosol_tend(:,:,ixy_inner)=ZERO_REAL_WP
@@ -607,11 +607,11 @@ contains
              call zero_procs(aerosol_procs(:,:,ixy_inner))
           end if
 
-          !if ( LPROF ) then
-          !  call stop_timing( tid_zero_procs, RoutineName // 'zero_procs' )
-          !end if
+          if ( LPROF ) then
+            call stop_timing( tid_zero_procs, RoutineName // 'zero_procs' )
+          end if
 
-          call vernier_stop( tid_zero_procs )
+          !call vernier_stop( tid_zero_procs )
           
           !set cloud fraction fields
           cffields(:,i_cfl,ixy_inner)=cfliq(k_start:k_end,i,j)
@@ -699,11 +699,11 @@ contains
        ! set fields which will not be modified
        !--------------------------------------------------
 
-       !if ( LPROF ) then
-       !  call start_timing( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
-       !end if
+       if ( LPROF ) then
+         call start_timing( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
+       end if
 
-       call vernier_start( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
+       !call vernier_start( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
        
        call set_passive_fields(nxy_inner_loop, ixy_outer, is_in, js_in, je_in, &
             dt, rho,    &
@@ -711,22 +711,22 @@ contains
             dz,                            &
             w, tke, qfields)
 
-       call vernier_stop( tid_set_passive_fields )
+       !call vernier_stop( tid_set_passive_fields )
 
-       !if ( LPROF ) then
-       !  call stop_timing( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
-       !end if
+       if ( LPROF ) then
+         call stop_timing( tid_set_passive_fields, RoutineName // 'set_passive_fields' )
+       end if
        
        !--------------------------------------------------
        ! Do the business...
        !--------------------------------------------------
 
 
-       call vernier_start( tid_microphysics_common, RoutineName // 'microphysics_common' )
+       !call vernier_start( tid_microphysics_common, RoutineName // 'microphysics_common' )
        
-       !if ( LPROF ) then
-       !  call start_timing( tid_microphysics_common, RoutineName // 'microphysics_common' )
-       !end if
+       if ( LPROF ) then
+         call start_timing( tid_microphysics_common, RoutineName // 'microphysics_common' )
+       end if
        
        call microphysics_common(&
             nxy_inner_loop, &
@@ -747,11 +747,11 @@ contains
             , aerofields, daerofields, aerosol_tend, aerosol_procs                &
             , rhcrit_1d)
 
-       !if ( LPROF ) then
-       !  call stop_timing( tid_microphysics_common, RoutineName // 'microphysics_common' )
-       !end if
+       if ( LPROF ) then
+         call stop_timing( tid_microphysics_common, RoutineName // 'microphysics_common' )
+       end if
 
-       call vernier_stop( tid_microphysics_common )
+       !call vernier_stop( tid_microphysics_common )
       
 
        !end do ! ixy_inner
@@ -844,38 +844,38 @@ contains
 
            if ( casdiags % l_radar ) then
 
-              call vernier_start( tid_tidy_qin, RoutineName // 'tidy_qin' )
+              !call vernier_start( tid_tidy_qin, RoutineName // 'tidy_qin' )
 
-              !if ( LPROF ) then
-              !  call start_timing( tid_tidy_qin, RoutineName // 'tidy_qin' )
-              !end if
+              if ( LPROF ) then
+                call start_timing( tid_tidy_qin, RoutineName // 'tidy_qin' )
+              end if
               
               call tidy_qin(ixy_inner, qfields(:,:,ixy_inner))  !check this is conserving. If i do this here do we need a tidy_ain?
 
-              !if ( LPROF ) then
-              !  call stop_timing( tid_tidy_qin, RoutineName // 'tidy_qin' )
-              !end if
+              if ( LPROF ) then
+                call stop_timing( tid_tidy_qin, RoutineName // 'tidy_qin' )
+              end if
 
-              call vernier_stop( tid_tidy_qin )
+              !call vernier_stop( tid_tidy_qin )
 
 
 
-              call vernier_start( tid_casim_reflec, RoutineName // 'casim_reflec' )
+              !call vernier_start( tid_casim_reflec, RoutineName // 'casim_reflec' )
 
-              !if ( LPROF ) then
-              !  call start_timing( tid_casim_reflec, RoutineName // 'casim_reflec' )
-              !end if
+              if ( LPROF ) then
+                call start_timing( tid_casim_reflec, RoutineName // 'casim_reflec' )
+              end if
               
               call casim_reflec(ixy_inner, nz, nq, rho(k_start:k_end,i,j), qfields(:,:,ixy_inner), cffields(:,:,ixy_inner),  &
                                dbz_tot_c, dbz_g_c, dbz_i_c,                      &
                                dbz_s_c,   dbz_l_c, dbz_r_c  )
 
 
-              call vernier_stop( tid_casim_reflec )
+              !call vernier_stop( tid_casim_reflec )
               
-              !if ( LPROF ) then
-              !  call stop_timing( tid_casim_reflec, RoutineName // 'casim_reflec' )
-              !end if
+              if ( LPROF ) then
+                call stop_timing( tid_casim_reflec, RoutineName // 'casim_reflec' )
+              end if
               
 
               casdiags % dbz_tot(i,j, k_start:k_end) = dbz_tot_c(:)
@@ -952,11 +952,11 @@ contains
 !     call save_dg(sum(casdiags % SurfaceRainR(:, :))/nxny*3600.0, 'surface_precip_mmhr', i_dgtime)
 ! #endif
 
-    !if ( LPROF ) then
-    !  call stop_timing( tid_all_shipway, RoutineName // 'all_shipway' )
-    !end if
+    if ( LPROF ) then
+      call stop_timing( tid_all_shipway, RoutineName // 'all_shipway' )
+    end if
 
-    call vernier_stop( tid_all_shipway )
+    !call vernier_stop( tid_all_shipway )
 
     IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 
